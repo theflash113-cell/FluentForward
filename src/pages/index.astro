@@ -169,6 +169,8 @@ const review = reviews[0];
         </SectionHead>
         <div class="reviews">
           {reviews.map((r) => <ReviewCard {...r} />)}
+        </div>
+        <div class="reviews__more">
           <Button href={contact.preply_profile_url} variant="secondary" external>Read more reviews on Preply</Button>
         </div>
       </div>
@@ -288,7 +290,11 @@ const review = reviews[0];
   @media (max-width: 760px) { .groups__photos { grid-template-columns: 1fr 1fr; } .groups__photos li:first-child { grid-column: 1 / -1; } }
 
   .reviews__rating { display: flex; align-items: center; gap: 6px; color: var(--ff-text-accent-strong); }
-  .reviews { display: grid; justify-items: center; gap: 24px; max-width: 820px; margin-inline: auto; }
+  /* Two columns of different-height cards, filled top to bottom. */
+  .reviews { columns: 2; column-gap: 24px; }
+  .reviews > :global(*) { break-inside: avoid; margin-bottom: 24px; }
+  @media (max-width: 860px) { .reviews { columns: 1; max-width: 640px; margin-inline: auto; } }
+  .reviews__more { display: flex; justify-content: center; margin-top: 8px; }
 
   .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   @media (max-width: 960px) { .tiers { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } }
