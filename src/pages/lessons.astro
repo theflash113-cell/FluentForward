@@ -1,0 +1,158 @@
+---
+// Inside my lessons: real students, their goals and what we work on.
+// Content: src/content/students.yaml · photos: src/assets/photos/students/
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import StudentStory from '../components/StudentStory.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { students, focuses } from '../lib/students';
+import { prices } from '../lib/settings';
+
+// Full-size screenshots for the lightbox.
+const full = Object.fromEntries(await Promise.all(students.map(async (s) => [s.id, (await getImage({ src: s.lessonImg, width: 1600, format: 'webp' })).src])));
+const ppp = [
+  ['Present', 'A short, clear look at the new language, often found in a real story or a real task from your life.'],
+  ['Practice', 'Quick exercises built around your job, your interests and the mistakes you actually make.'],
+  ['Produce', 'You use it for real: a role-play, a presentation, a story or a message you could send tomorrow.'],
+];
+---
+<Base title="Inside my lessons · real students, real goals" description={`See real Fluent Forward lessons: ${students.length} students, their goals, and exactly what we worked on together in 1-to-1 online English lessons with Kyle.`}>
+  <section class="section section--inverse lhero">
+    <div class="container lhero__inner">
+      <div class="lhero__text">
+        <p class="t-overline">Inside my lessons</p>
+        <h1 class="t-display-xl">Real students.<br />Real lessons.</h1>
+        <p class="t-body-l c-secondary">Every student comes with a different goal: a client presentation, a hotel job, a negotiation, a novel. Here's who I teach and what we're working on right now.</p>
+        <div class="lhero__ctas">
+          <Button href="#stories" variant="accent" size="lg">Meet the students</Button>
+          <Button href="/pricing#book" variant="secondary" size="lg" onDark icon={false}>Book a free intro call</Button>
+        </div>
+      </div>
+      <ul class="mosaic" role="list" aria-label="Some of Kyle's current students">
+        {students.slice(0, 11).map((s, i) => (
+          <li class="mosaic__tile" style={`--d:${i * 60}ms`}>
+            <a href={`#${s.id}`} aria-label={`${s.name}: ${s.title}`}>
+              <Image src={s.faceImg} alt="" widths={[160, 240]} sizes="120px" loading="eager" />
+              <span class="mosaic__name">{s.name}</span>
+            </a>
+          </li>
+        ))}
+        <li class="mosaic__tile mosaic__tile--you">
+          <a href="/pricing#book"><Icon name="plus" size={28} /><span class="t-label-m">You?</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="stories">
+    <div class="container">
+      <div class="stories__head">
+        <SectionHead overline="Student stories" title="Their goals and what we work on" lead="Screenshots from real lessons, shared with each student's permission. Tap a screenshot to see the whole lesson." />
+        <div class="filters" role="group" aria-label="Filter by lesson focus">
+          <button type="button" class="filter" aria-pressed="true" data-filter="all">All <span class="filter__n">{students.length}</span></button>
+          {focuses.map((f) => <button type="button" class="filter" aria-pressed="false" data-filter={f}>{f} <span class="filter__n">{students.filter((s) => s.focus === f).length}</span></button>)}
+        </div>
+      </div>
+      <div class="stories" aria-live="polite">
+        {students.map((s, i) => <StudentStory student={s} eager={i < 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead center overline="How every lesson works" title="Present. Practice. Produce." lead="You saw it on the slides above. Every lesson has the same simple shape, so you always know where you are." />
+      <ol class="ppp" role="list">
+        {ppp.map(([t, d], i) => (
+          <li class="ppp__step">
+            <span class="ppp__pill" data-i={i}>{t}</span>
+            <p class="t-body-m c-secondary">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="t-body-m ppp__note"><Icon name="check" size={18} /> After every lesson you get notes with your corrections, new words and what to practice next.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Your story could be next." text={`Tell me your goal in a free ${prices.intro_call_minutes}-minute intro call, and I'll build your lessons around it.`} faces />
+
+  <dialog class="lightbox" aria-label="Lesson screenshot">
+    <form method="dialog"><button class="lightbox__close" aria-label="Close"><Icon name="x" /></button></form>
+    <img class="lightbox__img" alt="" />
+    <p class="lightbox__cap t-body-m"></p>
+  </dialog>
+  <script type="application/json" id="lesson-full" set:html={JSON.stringify(Object.fromEntries(students.map((s) => [s.id, { src: full[s.id], cap: `${s.name} · ${s.topic}: ${s.title}` }])))}></script>
+</Base>
+
+<script>
+  // Filter chips
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('.stories .story');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    cards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.focus !== f; });
+  }));
+
+  // Lightbox
+  const data = JSON.parse(document.getElementById('lesson-full')?.textContent || '{}');
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = box?.querySelector<HTMLImageElement>('.lightbox__img');
+  const cap = box?.querySelector<HTMLElement>('.lightbox__cap');
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox]').forEach((btn) => btn.addEventListener('click', () => {
+    const d = data[btn.dataset.lightbox!];
+    if (!box || !img || !cap || !d) return;
+    img.src = d.src; img.alt = d.cap; cap.textContent = d.cap;
+    box.showModal();
+  }));
+  box?.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+</script>
+
+<style>
+  .lhero { overflow: hidden; }
+  .lhero__inner { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .lhero__text { display: grid; gap: 20px; }
+  .lhero__ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  @media (max-width: 960px) { .lhero__inner { grid-template-columns: 1fr; } }
+
+  .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .mosaic__tile { aspect-ratio: 1; border-radius: var(--ff-radius-lg); overflow: hidden; position: relative; background: #1c2350; animation: pop .5s both; animation-delay: var(--d, 0ms); }
+  .mosaic__tile a { display: block; width: 100%; height: 100%; color: inherit; }
+  .mosaic__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .mosaic__tile a:hover img, .mosaic__tile a:focus-visible img { transform: scale(1.06); }
+  .mosaic__name { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: var(--ff-radius-sm); background: rgba(15, 20, 51, .78); color: #fff; font: 600 12px/18px var(--ff-font-body); }
+  .mosaic__tile--you { background: var(--ff-bg-accent); }
+  .mosaic__tile--you a { display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--ff-text-on-accent); text-decoration: none; }
+  .mosaic__tile--you a:hover { background: var(--ff-bg-accent-hover); }
+  @keyframes pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+  @media (max-width: 520px) { .mosaic { grid-template-columns: repeat(3, 1fr); gap: 8px; } .mosaic__tile:nth-child(n + 10):not(.mosaic__tile--you) { display: none; } }
+
+  .stories__head { display: grid; gap: 8px; margin-bottom: var(--ff-space-2xl); }
+  .stories__head :global(.section-head) { margin-bottom: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: var(--ff-radius-full); border: 1.5px solid var(--ff-border-default); background: #fff; font: 600 14px/18px var(--ff-font-body); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+  .filter:hover { border-color: var(--ff-border-brand); color: var(--ff-text-brand); }
+  .filter[aria-pressed='true'] { background: var(--ff-bg-brand); border-color: var(--ff-bg-brand); color: #fff; }
+  .filter__n { min-width: 22px; padding: 0 6px; border-radius: var(--ff-radius-full); background: var(--ff-bg-subtle); color: var(--ff-text-brand); font-size: 12px; text-align: center; }
+  .filter[aria-pressed='true'] .filter__n { background: rgba(255, 255, 255, .2); color: #fff; }
+  .stories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  @media (max-width: 900px) { .stories { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
+
+  .ppp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; padding: 0; }
+  @media (max-width: 760px) { .ppp { grid-template-columns: 1fr; } }
+  .ppp__step { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 28px 24px; border-radius: var(--ff-radius-xl); background: var(--ff-bg-surface); }
+  .ppp__pill { padding: 8px 18px; border-radius: var(--ff-radius-full); font: 700 16px/20px var(--ff-font-display); background: var(--ff-bg-subtle); color: var(--ff-text-brand); }
+  .ppp__pill[data-i='1'] { background: var(--ff-bg-inverse); color: #fff; }
+  .ppp__pill[data-i='2'] { background: var(--ff-bg-brand); color: #fff; }
+  .ppp__note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 32px; text-align: center; }
+  .ppp__note :global(svg) { color: var(--ff-icon-accent); flex: none; }
+
+  .lightbox { margin: auto; width: min(96vw, 1400px); max-height: 92vh; padding: 0; border: 0; border-radius: var(--ff-radius-lg); background: var(--ff-bg-inverse); color: #fff; overflow: hidden; }
+  .lightbox::backdrop { background: rgba(15, 20, 51, .85); }
+  .lightbox__img { width: 100%; max-height: calc(92vh - 64px); object-fit: contain; }
+  .lightbox__cap { padding: 16px 64px 18px 20px; }
+  .lightbox__close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(15, 20, 51, .8); color: #fff; cursor: pointer; }
+</style>
