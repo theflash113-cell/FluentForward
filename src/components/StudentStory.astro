@@ -1,0 +1,55 @@
+---
+// A student's story: their lesson screenshot, goal and what we worked on.
+// Data from src/content/students.yaml via src/lib/students.ts.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Student } from '../lib/students';
+interface Props { student: Student; compact?: boolean; eager?: boolean }
+const { student: s, compact, eager } = Astro.props;
+const lessonAlt = `Online lesson with ${s.name}: ${s.title}`;
+---
+<article class:list={['story', { 'story--compact': compact }]} id={compact ? undefined : s.id} data-focus={s.focus}>
+  <div class="story__media">
+    {compact
+      ? <Image src={s.lessonImg} alt={lessonAlt} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 400px" class="story__shot" loading={eager ? 'eager' : 'lazy'} />
+      : <button type="button" class="story__zoom" data-lightbox={s.id} aria-label={`View the full lesson screenshot with ${s.name}`}>
+          <Image src={s.lessonImg} alt={lessonAlt} widths={[560, 900, 1400]} sizes="(max-width: 900px) 100vw, 600px" class="story__shot" loading={eager ? 'eager' : 'lazy'} />
+          <span class="story__zoom-hint" aria-hidden="true"><Icon name="plus" size={16} /> View lesson</span>
+        </button>}
+    <span class="story__who">
+      <Image src={s.faceImg} alt="" widths={[64, 128]} sizes="56px" class="story__face" />
+      <span class="t-label-m">{s.name}</span>
+    </span>
+  </div>
+  <div class="story__body">
+    <p class="t-overline">{s.topic}</p>
+    <h3 class={compact ? 't-h4' : 't-h3'}>{s.title}</h3>
+    {!compact && (
+      <dl class="story__facts">
+        <div><dt class="t-label-m"><Icon name="target" size={16} /> Goal</dt><dd class="t-body-m">{s.goal}</dd></div>
+        <div><dt class="t-label-m"><Icon name="pencil" size={16} /> What we worked on</dt><dd class="t-body-m c-secondary">{s.worked_on}</dd></div>
+      </dl>
+    )}
+    {compact && <p class="t-body-s c-secondary">{s.goal}</p>}
+  </div>
+</article>
+<style>
+  .story { display: flex; flex-direction: column; background: var(--ff-bg-canvas); border: 1px solid var(--ff-border-default); border-radius: var(--ff-radius-xl); overflow: hidden; box-shadow: var(--ff-shadow-sm); }
+  .story__media { position: relative; aspect-ratio: 16 / 8; background: var(--ff-bg-inverse); }
+  .story__zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .story__shot { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .4s ease; }
+  .story__zoom:hover .story__shot, .story__zoom:focus-visible .story__shot { transform: scale(1.03); }
+  .story__zoom:focus-visible { outline-offset: -4px; }
+  .story__zoom-hint { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--ff-radius-full); background: rgba(15, 20, 51, .82); color: #fff; font: 600 13px/16px var(--ff-font-body); opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
+  .story__zoom:hover .story__zoom-hint, .story__zoom:focus-visible .story__zoom-hint { opacity: 1; transform: none; }
+  @media (hover: none) { .story__zoom-hint { opacity: 1; transform: none; } }
+  .story__who { position: absolute; left: 16px; bottom: -24px; display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; background: #fff; border-radius: var(--ff-radius-full); box-shadow: var(--ff-shadow-pop-sm); border: 2px solid var(--ff-bg-inverse); }
+  .story__face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .story__body { display: grid; gap: 10px; align-content: start; padding: 40px 24px 28px; flex: 1; }
+  .story__facts { display: grid; gap: 14px; margin-top: 6px; }
+  .story__facts > div { display: grid; gap: 4px; }
+  .story__facts dt { display: flex; align-items: center; gap: 6px; color: var(--ff-text-brand); }
+  .story__facts dd { margin: 0; }
+  .story--compact .story__media { aspect-ratio: 16 / 9; }
+  .story--compact .story__body { padding: 36px 20px 22px; gap: 8px; }
+</style>

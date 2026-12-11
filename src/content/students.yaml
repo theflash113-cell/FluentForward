@@ -1,0 +1,126 @@
+# ─────────────────────────────────────────────────────────────
+#  STUDENT STORIES · shown on /lessons and around the site
+#
+#  Only students who agreed to appear on the website.
+#  To add a student, copy a block (from "- name" down) and edit it.
+#  Photos go in src/assets/photos/students/:
+#    face:   a close crop of the student (square works best)
+#    lesson: a screenshot of the lesson (slide + video)
+#  focus must be one of: Business, Grammar, Pronunciation,
+#  Vocabulary, Reading, Speaking
+#  featured: true shows the student on the homepage too.
+# ─────────────────────────────────────────────────────────────
+students:
+  - name: "Ecem"
+    face: "ecem-face.jpg"
+    lesson: "ecem-lesson.jpg"
+    focus: "Business"
+    topic: "Business English · Role-play"
+    title: "Presenting her ideas to a client"
+    goal: "Present her design work to clients in English and handle their questions with confidence."
+    worked_on: "Ecem presented her three logo designs to me as the client. Then she answered my tough questions with phrases like “I see what you mean, but…”."
+    featured: true
+
+  - name: "Arseniy"
+    face: "arseniy-face.jpg"
+    lesson: "arseniy-lesson.jpg"
+    focus: "Grammar"
+    topic: "Grammar · Third conditional"
+    title: "Imagining a different past"
+    goal: "Tell stories about his own life in clear, natural English."
+    worked_on: "We found the rule in a real story: “If the flight hadn't been cancelled, we would never have seen the Rhine.”"
+    featured: true
+
+  - name: "Anmoldeep"
+    face: "anmoldeep-face.jpg"
+    lesson: "anmoldeep-lesson.jpg"
+    focus: "Pronunciation"
+    topic: "Pronunciation · Word stress"
+    title: "Moving the stress"
+    goal: "Sound clearer and more natural when he speaks."
+    worked_on: "Same word family, different stress: METHod → meTHODical, THEory → theoRETical. The TH sound stays in the same place."
+    featured: true
+
+  - name: "Aneesh"
+    face: "aneesh-face.jpg"
+    lesson: "aneesh-lesson.jpg"
+    focus: "Reading"
+    topic: "Literature · Reading"
+    title: "Words from a classic story"
+    goal: "Read real books in English and understand the old, tricky words."
+    worked_on: "Before reading Chapter II, Aneesh guessed the meaning of old story words like “a leer”, “tallowy” and “the hilt”. Guess first, then look!"
+    featured: true
+
+  - name: "Davide"
+    face: "davide-face.jpg"
+    lesson: "davide-lesson.jpg"
+    focus: "Vocabulary"
+    topic: "Vocabulary · English for work"
+    title: "Words for his job"
+    goal: "Use the exact English words his job needs."
+    worked_on: "Words about data and safety at work: consent, a leak, bias, a safeguard. Then he used them to complete real sentences."
+    featured: true
+
+  - name: "Przemysław"
+    face: "mark-face.jpg"
+    lesson: "mark-lesson.jpg"
+    focus: "Business"
+    topic: "Business English · Negotiation"
+    title: "Making a counter-offer"
+    goal: "Negotiate with partners in English and say no politely."
+    worked_on: "Homework: a 2-minute voice message rejecting an 8% offer and making a counter-offer, with phrases like “meet halfway”, “in return for” and “deal-breaker”."
+    featured: true
+
+  - name: "Gabriela"
+    face: "gabriela-face.jpg"
+    lesson: "gabriela-lesson.jpg"
+    focus: "Business"
+    topic: "Workplace English · Role-play"
+    title: "There's a small problem"
+    goal: "Speak up at work with confidence, even about difficult things."
+    worked_on: "A role-play: she found a mistake in a colleague's report the day before the deadline, and had to flag it politely with “I'm afraid…” and “Would you mind…?”."
+
+  - name: "Akman"
+    face: "akman-face.jpg"
+    lesson: "akman-lesson.jpg"
+    focus: "Vocabulary"
+    topic: "Hospitality English · Vocabulary"
+    title: "When things go wrong at the hotel"
+    goal: "Talk to hotel guests in polished, professional English."
+    worked_on: "Phrases for unhappy guests: take ownership, a gesture of goodwill, follow up, reassure. Then we used them in real hotel situations."
+
+  - name: "Sergei"
+    face: "sergei-face.jpg"
+    lesson: "sergei-lesson.jpg"
+    focus: "Grammar"
+    topic: "Grammar · Past tenses"
+    title: "Past continuous or past simple?"
+    goal: "Tell travel stories without mixing up past tenses."
+    worked_on: "Sentences from his own travels: “When we arrived in Sarajevo, it was snowing.” “We were driving to Bosnia when the car broke down.”"
+
+  - name: "Alicja"
+    face: "alicja-face.jpg"
+    lesson: "alicja-lesson.jpg"
+    focus: "Grammar"
+    topic: "Review · First conditional"
+    title: "Talking about money and plans"
+    goal: "Talk about everyday life and future plans more fluently."
+    worked_on: "The first conditional (“If you go…, you'll see…”) and money words like to save up, to afford, frugal and an impulse buy."
+
+  - name: "Emre"
+    face: "emre-face.jpg"
+    lesson: "emre-lesson.jpg"
+    focus: "Speaking"
+    topic: "Review · Daily life"
+    title: "Talking about healthy habits"
+    goal: "Speak about his daily life naturally and accurately."
+    worked_on: "Where words like always, probably and slowly go in a sentence, plus new phrases: get enough sleep, work out, cut down on, stay active."
+
+  - name: "Hosung"
+    face: "hosung-face.jpg"
+    lesson: "hosung-lesson.jpg"
+    focus: "Reading"
+    topic: "Reading · Young learner"
+    title: "Reading, exercises and a Roblox game"
+    goal: "Enjoy English through the things he loves."
+    worked_on: "Two readings, six exercises, and his own Roblox game to finish the lesson."

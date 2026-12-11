@@ -7,6 +7,8 @@ import SectionHead from '../components/SectionHead.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import StudentStory from '../components/StudentStory.astro';
+import { students, featured } from '../lib/students';
 import { services, bookingServices, levels, prices, highlights, reviews, contact, booking } from '../lib/settings';
 
 import headshot from '../assets/photos/kyle-headshot.jpg';
@@ -30,6 +32,8 @@ const interests = [
   { img: outdoors, label: 'Nature & outdoors', alt: 'A hiker walking a mountain trail in the clouds' },
 ];
 const review = reviews[0];
+// Hero call tiles: three students next to Kyle.
+const heroStudents = ['ecem', 'anmoldeep', 'davide'].map((id) => students.find((s) => s.id === id)).filter((s) => !!s);
 ---
 <Base
   title="Fluent Forward · 1-to-1 English lessons with Kyle"
@@ -55,10 +59,19 @@ const review = reviews[0];
       </div>
       <div class="hero__visual">
         <svg class="hero__motif" viewBox="0 0 160 200" aria-hidden="true"><path d="M0 0H70L150 100L70 200H0L80 100Z" fill="#2F4BFF"/><path d="M40 0H110L190 100L110 200H40L120 100Z" fill="#FF6B2C"/></svg>
-        <div class="photo photo--pop hero__photo">
-          <Image src={headshot} alt="Kyle, English teacher, smiling in a suit" widths={[400, 560]} sizes="(max-width: 900px) 80vw, 460px" loading="eager" fetchpriority="high" />
+        <div class="call">
+          <div class="photo call__kyle">
+            <Image src={headshot} alt="Kyle, English teacher, smiling in a suit" widths={[320, 480]} sizes="(max-width: 900px) 50vw, 280px" loading="eager" fetchpriority="high" />
+            <span class="call__name">Kyle · your teacher</span>
+          </div>
+          {heroStudents.map((s) => (
+            <a class="photo call__tile" href={`/lessons#${s.id}`}>
+              <Image src={s.faceImg} alt={`${s.name}, one of Kyle's students`} widths={[200, 320]} sizes="(max-width: 900px) 28vw, 160px" loading="eager" />
+              <span class="call__name">{s.name}</span>
+            </a>
+          ))}
         </div>
-        <div class="hero__chip"><Icon name="star" size={18} /><span><strong>Hi, I'm Kyle 👋</strong><br /><span class="t-body-s c-secondary">Your English coach</span></span></div>
+        <a class="hero__chip" href="/lessons"><span class="hero__faces" aria-hidden="true">{students.slice(3, 6).map((s) => <Image src={s.faceImg} alt="" widths={[64]} sizes="32px" />)}</span><span><strong>Real lessons, real students</strong><br /><span class="t-body-s c-secondary">See what we work on →</span></span></a>
       </div>
     </div>
   </section>
@@ -72,6 +85,19 @@ const review = reviews[0];
         <p class="t-body-l c-secondary">A short hello: who I am, how I teach, and what we'll do in your free intro call.</p>
       </div>
       <VideoEmbed />
+    </div>
+  </section>
+
+  <!-- Inside my lessons -->
+  <section class="section">
+    <div class="container">
+      <div class="inside__head">
+        <SectionHead overline="Inside my lessons" title="Real students, real progress" lead="Screenshots from this month's lessons, shared with my students' permission. Every lesson is planned around one person and one goal." />
+        <Button href="/lessons" variant="secondary">Meet all {students.length} students</Button>
+      </div>
+      <div class="inside">
+        {featured.slice(0, 3).map((s) => <a class="inside__link" href={`/lessons#${s.id}`}><StudentStory student={s} compact /></a>)}
+      </div>
     </div>
   </section>
 
@@ -249,16 +275,38 @@ const review = reviews[0];
   .hero__lead { max-width: 540px; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
   .hero__tags { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero__visual { position: relative; justify-self: center; width: min(100%, 460px); }
-  .hero__motif { position: absolute; width: 58%; right: -22%; top: -8%; z-index: 0; }
-  .hero__photo { position: relative; z-index: 1; aspect-ratio: 460 / 580; border: 3px solid var(--ff-bg-inverse); }
-  .hero__chip { position: absolute; z-index: 2; left: -24px; bottom: 32px; display: flex; gap: 10px; align-items: flex-start; background: #fff; padding: 12px 16px; border-radius: var(--ff-radius-md); box-shadow: var(--ff-shadow-md); color: var(--ff-icon-accent); }
+  .hero__visual { position: relative; justify-self: center; width: min(100%, 480px); }
+  .hero__motif { position: absolute; width: 50%; right: -20%; top: -10%; z-index: 0; }
+  .call { position: relative; z-index: 1; display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 12px; padding: 12px; background: var(--ff-bg-inverse); border-radius: var(--ff-radius-xl); box-shadow: var(--ff-shadow-pop); aspect-ratio: 480 / 440; }
+  .call .photo { position: relative; border-radius: var(--ff-radius-md); background: #1c2350; }
+  .call__kyle { grid-row: 1 / -1; }
+  .call__kyle img { object-position: 50% 20%; }
+  .call__tile { display: block; color: inherit; }
+  .call__tile img { transition: transform .3s; }
+  .call__tile:hover img, .call__tile:focus-visible img { transform: scale(1.06); }
+  .call__name { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: var(--ff-radius-sm); background: rgba(15, 20, 51, .78); color: #fff; font: 600 12px/18px var(--ff-font-body); white-space: nowrap; }
+  .call__kyle .call__name { top: 8px; bottom: auto; background: var(--ff-bg-accent); color: var(--ff-text-on-accent); }
+  .hero__chip { position: absolute; z-index: 2; left: -28px; bottom: -28px; display: flex; gap: 10px; align-items: center; background: #fff; padding: 10px 16px 10px 12px; border-radius: var(--ff-radius-md); box-shadow: var(--ff-shadow-md); text-decoration: none; color: var(--ff-text-primary); }
+  .hero__chip:hover { box-shadow: var(--ff-shadow-lg); }
   .hero__chip strong { color: var(--ff-text-primary); font: 600 14px/18px var(--ff-font-body); }
+  .hero__faces { display: flex; }
+  .hero__faces img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -10px; }
+  .hero__faces img:first-child { margin-left: 0; }
   @media (max-width: 900px) {
     .hero__inner { grid-template-columns: 1fr; }
-    .hero__visual { width: min(86%, 400px); margin-top: 16px; }
-    .hero__chip { left: -12px; }
+    .hero__visual { width: min(92%, 440px); margin: 16px 0 28px; }
+    .hero__chip { left: -8px; bottom: -32px; }
   }
+
+  .inside__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: var(--ff-space-2xl); }
+  .inside__head :global(.section-head) { margin-bottom: 0; }
+  .inside { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 960px) { .inside { grid-template-columns: 1fr 1fr; } .inside__link:nth-child(3) { display: none; } }
+  @media (max-width: 600px) { .inside { grid-template-columns: 1fr; } .inside__link:nth-child(3) { display: block; } }
+  .inside__link { display: flex; color: inherit; text-decoration: none; border-radius: var(--ff-radius-xl); transition: transform .2s; }
+  .inside__link :global(.story) { flex: 1; }
+  .inside__link:hover { transform: translateY(-3px); }
+  .inside__link:hover :global(.story) { box-shadow: var(--ff-shadow-lg); }
 
   .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
   .split__text { display: grid; gap: 16px; align-content: center; }
