@@ -61,7 +61,7 @@ students:
     worked_on: "Words about data and safety at work: consent, a leak, bias, a safeguard. Then he used them to complete real sentences."
     featured: true
 
-  - name: "Mark"
+  - name: "Przemysław"
     face: "mark-face.jpg"
     lesson: "mark-lesson.jpg"
     focus: "Business"
@@ -124,12 +124,3 @@ students:
     title: "Reading, exercises and a Roblox game"
     goal: "Enjoy English through the things he loves."
     worked_on: "Two readings, six exercises, and his own Roblox game to finish the lesson."
-
-  - name: "Yonatan"
-    face: "yonatan-face.jpg"
-    lesson: "yonatan-lesson.jpg"
-    focus: "Speaking"
-    topic: "Conversation"
-    title: "Real conversation, every lesson"
-    goal: "Speak English easily and naturally in conversation."
-    worked_on: "Open conversation about his week, with corrections and new phrases noted for him after class."

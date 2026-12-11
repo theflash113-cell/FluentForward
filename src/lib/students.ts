@@ -18,7 +18,7 @@ const raw: Raw[] = parse(fs.readFileSync(path.resolve('src/content/students.yaml
 
 export const students = raw.map((s) => {
   if (!(FOCUSES as readonly string[]).includes(s.focus)) throw new Error(`Student ${s.name}: focus "${s.focus}" must be one of ${FOCUSES.join(', ')}`);
-  return { ...s, id: s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), faceImg: photo(s.face, s.name), lessonImg: photo(s.lesson, s.name), featured: !!s.featured };
+  return { ...s, id: s.name.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-'), faceImg: photo(s.face, s.name), lessonImg: photo(s.lesson, s.name), featured: !!s.featured };
 });
 export type Student = (typeof students)[number];
 export const featured = students.filter((s) => s.featured);
