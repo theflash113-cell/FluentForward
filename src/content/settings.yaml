@@ -209,6 +209,8 @@ reviews:
   - name: "Emre"
     photo: "emre.png"
     source: "Preply student"
+    original_language: "Turkish"
+    original: "Kendisi çok nazik, samimi ve eğlenceli bir öğretmen. Derslerinde hata yaparken kendimi rahat hissediyorum, bu da baskı hissetmeden öğrenmeme yardımcı oluyor. Öğrenme sürecinde çok destekleyici ve İngilizce öğrenmeyi keyifli hale getiriyor. Kesinlikle tavsiye ederim"
     stars: 5
     date: "September 26, 2026"
     quote: "He is a very kind, sincere, and fun teacher. I feel comfortable making mistakes in his lessons, which helps me learn without feeling pressured. He is very supportive during the learning process and makes learning English enjoyable. I definitely recommend him."
