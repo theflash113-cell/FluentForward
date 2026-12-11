@@ -290,10 +290,9 @@ const review = reviews[0];
   @media (max-width: 760px) { .groups__photos { grid-template-columns: 1fr 1fr; } .groups__photos li:first-child { grid-column: 1 / -1; } }
 
   .reviews__rating { display: flex; align-items: center; gap: 6px; color: var(--ff-text-accent-strong); }
-  /* Two columns of different-height cards, filled top to bottom. */
-  .reviews { columns: 2; column-gap: 24px; }
-  .reviews > :global(*) { break-inside: avoid; margin-bottom: 24px; }
-  @media (max-width: 860px) { .reviews { columns: 1; max-width: 640px; margin-inline: auto; } }
+  /* Two columns filled row by row, so newest first reads left to right. */
+  .reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px; }
+  @media (max-width: 860px) { .reviews { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
   .reviews__more { display: flex; justify-content: center; margin-top: 8px; }
 
   .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }

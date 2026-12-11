@@ -21,11 +21,11 @@ const meta = [source, stars && `${stars} stars`, date].filter(Boolean).join(' ·
   </figcaption>
 </figure>
 <style>
-  .review { display: grid; gap: 16px; padding: 28px; background: var(--ff-bg-canvas); border: 1px solid var(--ff-border-default); border-radius: 20px; box-shadow: var(--ff-shadow-sm); }
+  .review { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 28px; background: var(--ff-bg-canvas); border: 1px solid var(--ff-border-default); border-radius: 20px; box-shadow: var(--ff-shadow-sm); }
   .review__stars { display: flex; gap: 4px; color: var(--ff-icon-accent); }
   .review__stars :global(svg) { fill: currentColor; }
   .review__quote { font-style: italic; }
-  .review__by { display: flex; gap: 12px; align-items: center; }
+  .review__by { margin-top: auto; display: flex; gap: 12px; align-items: center; }
   .review__avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--ff-bg-subtle); color: var(--ff-text-brand); display: grid; place-items: center; font: 700 16px/1 var(--ff-font-display); }
   .review__avatar--photo { object-fit: cover; }
 </style>
