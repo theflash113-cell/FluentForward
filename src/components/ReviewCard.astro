@@ -3,8 +3,11 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-interface Props { name: string; source: string; stars?: number; date?: string; quote: string; photo?: string }
-const { name, source, stars, date, quote, photo } = Astro.props;
+interface Props { name: string; source: string; stars?: number; date?: string; quote: string; photo?: string; original?: string; original_language?: string }
+const { name, source, stars, date, quote, photo, original, original_language } = Astro.props;
+const LANG_CODES: Record<string, string> = { turkish: 'tr', italian: 'it', polish: 'pl', russian: 'ru', spanish: 'es', german: 'de', french: 'fr', portuguese: 'pt', arabic: 'ar' };
+const langCode = original_language ? LANG_CODES[original_language.toLowerCase()] : undefined;
+if (original && !original_language) throw new Error(`Review by ${name} has "original" but no "original_language"`);
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/reviews/*.{jpg,jpeg,png,webp}', { eager: true });
 const img = photo ? photos[`../assets/photos/reviews/${photo}`]?.default : undefined;
 if (photo && !img) throw new Error(`Review photo "${photo}" not found in src/assets/photos/reviews/`);
@@ -12,7 +15,13 @@ const meta = [source, stars && `${stars} stars`, date].filter(Boolean).join(' ·
 ---
 <figure class="review">
   {stars && <div class="review__stars" role="img" aria-label={`${stars} out of 5 stars`}>{Array.from({ length: stars }).map(() => <Icon name="star" size={20} />)}</div>}
-  <blockquote class="t-body-l review__quote"><p>“{quote}”</p></blockquote>
+  {original
+    ? <div class="review__bilingual">
+        <blockquote class="t-body-l review__quote" lang={langCode}><p>“{original}”</p></blockquote>
+        <p class="t-label-m c-secondary review__translated">English translation from {original_language}</p>
+        <blockquote class="t-body-m review__quote review__quote--translation"><p>“{quote}”</p></blockquote>
+      </div>
+    : <blockquote class="t-body-l review__quote"><p>“{quote}”</p></blockquote>}
   <figcaption class="review__by">
     {img
       ? <Image src={img} alt="" widths={[48, 96]} sizes="48px" class="review__avatar review__avatar--photo" />
@@ -24,7 +33,10 @@ const meta = [source, stars && `${stars} stars`, date].filter(Boolean).join(' ·
   .review { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 28px; background: var(--ff-bg-canvas); border: 1px solid var(--ff-border-default); border-radius: 20px; box-shadow: var(--ff-shadow-sm); }
   .review__stars { display: flex; gap: 4px; color: var(--ff-icon-accent); }
   .review__stars :global(svg) { fill: currentColor; }
-  .review__quote { font-style: italic; }
+  .review__quote { font-style: italic; margin: 0; }
+  .review__bilingual { display: grid; gap: 8px; }
+  .review__translated { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--ff-border-default); }
+  .review__quote--translation { color: var(--ff-text-secondary); }
   .review__by { margin-top: auto; display: flex; gap: 12px; align-items: center; }
   .review__avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--ff-bg-subtle); color: var(--ff-text-brand); display: grid; place-items: center; font: 700 16px/1 var(--ff-font-display); }
   .review__avatar--photo { object-fit: cover; }

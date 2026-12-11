@@ -164,10 +164,15 @@ services:
 # Newest first. To add one, copy a block (from "- name" down) and edit it.
 # photo, stars and date are optional. For a photo, upload the image
 # to src/assets/photos/reviews/ and put its file name here.
+# For a review written in another language, put the student's exact words
+# in "original" and the language name in "original_language" (e.g. "Turkish");
+# "quote" is then the English translation, shown below the original.
 reviews:
   - name: "Zehra"
     photo: "zehra.png"
     source: "Preply student"
+    original_language: "Turkish"
+    original: "Verdiğiniz geri bildirimleri önemsiyor; sizi çok iyi dinliyor, gözlemliyor ve dersleri de bunlara göre şekillendirmeye çalışıyor. Çok anlayışlı, kibar ve gerçekten iyi bir öğretmen."
     stars: 5
     date: "December 7, 2026"
     quote: "He cares about the feedback you give him. He listens to you very well, observes, and tries to shape the lessons around it. A very understanding, kind and truly good teacher."
