@@ -168,31 +168,37 @@ reviews:
   - name: "Zehra"
     photo: "zehra.png"
     source: "Preply student"
+    stars: 5
     date: "December 7, 2026"
     quote: "He cares about the feedback you give him. He listens to you very well, observes, and tries to shape the lessons around it. A very understanding, kind and truly good teacher."
   - name: "Davide"
     photo: "davide.png"
     source: "Preply student"
+    stars: 5
     date: "November 1, 2026"
     quote: "I’ve been taking lessons with Kyle for almost a month and I’m really happy. His lessons are well structured, he explains things clearly and patiently, and he corrects my mistakes in a way that actually helps. My grammar and vocabulary have already improved. He’s also easygoing and fun. Highly recommend!"
   - name: "Sergei"
     photo: "sergei.png"
     source: "Preply student"
+    stars: 5
     date: "October 26, 2026"
     quote: "Kyle is an outstanding teacher. He explains everything very clearly and makes even difficult topics easy to understand. It’s obvious that he prepares carefully for each lesson, and the materials he uses are excellent and very well structured. The lesson was engaging, productive, and tailored to what I actually need to improve. Kyle is attentive, patient, professional, and knows how to explain things in a way that really sticks. I’ve studied with different teachers before, and Kyle genuinely stands out. The quality of his teaching, preparation, and materials is on another level. I would absolutely recommend him to anyone who wants to improve their English and feel more confident speaking."
   - name: "Alicja"
     photo: "alicja.png"
     source: "Preply student"
+    stars: 5
     date: "October 5, 2026"
     quote: "I really enjoy my lessons with Kyle! He is always well-prepared and makes sure the lessons are at the right level for me. He corrects my mistakes in a clear and helpful way and pushes me to improve. I especially appreciate the focus on vocabulary, as this was one of my main goals. I can already see my progress with every lesson, and I’m really happy with it!"
   - name: "Fabio"
     photo: "fabio.png"
     source: "Preply student"
+    stars: 5
     date: "October 5, 2026"
     quote: "Very prepared and professional teacher."
   - name: "Aneesh"
     photo: "aneesh.png"
     source: "Preply student"
+    stars: 5
     date: "September 28, 2026"
     quote: "He is a well-prepared tutor who plans his lessons thoroughly and is well-suited to teaching children."
   - name: "Emre"
